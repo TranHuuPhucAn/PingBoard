@@ -1,5 +1,6 @@
 {
   "name": "pingboard",
+  "description": "An uptime dashboard for HTTP endpoints with scheduled checks, response-time history, and alerts after three consecutive failures.",
   "version": "1.0.0",
   "private": true,
   "scripts": {
