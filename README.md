@@ -26,7 +26,7 @@ The example database and Redis URLs match the services in [docker-compose.yml](d
 
 ### 2. Configure GitHub sign-in
 
-Register a GitHub OAuth app with `http://localhost:3000` as the homepage and `http://localhost:3001/auth/github/callback` as the authorization callback URL.
+For local development, register a GitHub OAuth app with `http://localhost:3000` as the homepage and `http://localhost:3001/auth/github/callback` as the authorization callback URL.
 
 Add the following settings to `apps/api/.env`. Fill in the OAuth app credentials and generate a separate random value for each signing secret with `openssl rand -hex 32`.
 
@@ -43,6 +43,8 @@ Create `apps/web/.env.local` with this line so the dashboard can reach the API a
 ```dotenv
 NEXT_PUBLIC_API_URL=http://localhost:3001
 ```
+
+**For a deployment**, set `API_URL` and `NEXT_PUBLIC_API_URL` to the API’s public HTTPS address. GitHub redirects the user’s browser back to the API, and `localhost` points to that user’s own machine. For example, if `API_URL=https://api.example.com`, set the GitHub OAuth app’s authorization callback URL to `https://api.example.com/auth/github/callback`. Set `FRONTEND_URL` and the OAuth app’s homepage to the public dashboard URL.
 
 ### 3. Start the API and dashboard
 
